@@ -1,0 +1,78 @@
+Smart Spirometer Mobile Application (Flutter)
+
+This directory contains the source code for the cross-platform Flutter application that visualizes respiratory data acquired from a piezoresistive MEMS airflow sensor and streamed via Firebase Realtime Database in real time.
+
+Key Features
+
+Real-Time Data Streaming: Fetches live telemetry data from Firebase Realtime Database at 300 ms intervals via HTTP/REST API.
+
+Custom Chart Rendering Engine (CustomPaint): Renders Flow-Volume and Volume-Time plots with automatic axis scaling (auto-zoom) without relying on external charting packages.
+
+Clinical Metrics & ERS Calculations: Computes predicted reference values based on patient demographics (age, height, weight, gender) and compares them against measured FVC, FEV1, PEF, and FEV1/FVC (%) metrics.
+
+Automated Status Analysis: Provides color-coded (Green/Orange/Red) respiratory function feedback based on the calculated FEV1/FVC ratio.
+
+Technologies & Libraries Used
+
+The application is designed to be lightweight and responsive with minimal external dependencies:
+
+Framework: Flutter SDK (Material 3)
+
+Language: Dart
+
+Packages (pubspec.yaml):
+
+http: Used for Firebase Realtime Database REST API communication and data retrieval.
+
+flutter/material.dart, dart:async, dart:convert, dart:math: Built-in Flutter and Dart core libraries.
+
+Setup & Running Instructions (VS Code)
+
+Follow these steps to run the project on your local machine:
+
+1. Prerequisites
+
+Ensure the following tools are installed on your system:
+
+Flutter SDK
+
+Visual Studio Code (with the Flutter and Dart extensions installed)
+
+An Android Emulator (via Android Studio) or a physical Android device with USB debugging enabled.
+
+2. Opening the Project in VS Code
+
+Launch VS Code.
+
+From the top menu, select File > Open Folder...
+
+Select and open the Spirometer App (or mobile-app) directory on your machine (ensure that lib and pubspec.yaml are located directly inside this folder).
+
+3. Installing Required Dependencies (http)
+
+Open a new terminal inside VS Code using Ctrl + " (or Terminal > New Terminal from the top menu).
+
+Verify that the http package is listed in pubspec.yaml. If it is missing, add it using:
+
+flutter pub add http
+
+
+Install and resolve all project dependencies by running:
+
+flutter pub get
+
+
+4. Launching the Application
+
+Click the device selector in the bottom-right corner of the VS Code window (e.g., where Windows or No Device is displayed) and select your target Android Emulator or connected device.
+
+Press F5 or run the following command in the terminal:
+
+flutter run
+
+
+Configuration Note (Firebase Connection)
+
+By default, the app points to the project's test database endpoint. To connect it to your own Firebase instance, update the firebaseLink variable in lib/main.dart with your database URL:
+
+final String firebaseLink = 'https://<YOUR-PROJECT-ID>.firebasedatabase.app/Spirometre/CanliGrafik.json';
