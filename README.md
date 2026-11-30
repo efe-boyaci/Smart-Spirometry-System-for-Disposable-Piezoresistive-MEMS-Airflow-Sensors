@@ -1,1 +1,108 @@
 # Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App
+
+# Disposable Piezoresistive MEMS Airflow Sensor & Smart Spirometry System
+
+![Platform](https://img.shields.io/badge/Platform-ESP32%20%7C%20Flutter-teal)
+![Language](https://img.shields.io/badge/Languages-C%2B%2B%20%7C%20Dart-blue)
+![Cloud](https://img.shields.io/badge/Backend-Firebase%20RTDB-orange)
+![CAD](https://img.shields.io/badge/CAD-Autodesk%20Fusion%20360-lightgrey)
+
+An end-to-end, low-cost, point-of-care spirometry prototype developed as a Senior Design Project (EEEN 492) at **İstanbul Bilgi University** (2025–2026). The system decouples the single-use, biodegradable paper-based piezoresistive sensing element from the permanent electronics and visualization hardware to eliminate cross-contamination risks in respiratory diagnostics.
+
+---
+
+## 📋 Project Scope & Validation Status
+
+> **Current Engineering Milestone:** The end-to-end analog signal conditioning, embedded DSP pipeline (50 Hz sampling, Median & IIR filtering, trapezoidal volume integration), Firebase FIFO cloud telemetry, and real-time Flutter Flow-Volume loop visualization have been **implemented and verified under controlled mechanical actuation** in the laboratory.
+>
+> **Pending Phases:** Quantitative aerodynamic calibration (using a 3L calibration syringe) and human forced-expiratory blowing trials were halted due to a late-stage thermal hardware fault on the ESP32 microcontroller and remain as next-step validation tasks.
+
+---
+
+## 🏗️ System Architecture
+
+The system follows a four-stage hardware-to-cloud pipeline:
+
+```text
+[Disposable Paper Sensor (ΔR)]
+       │
+       ▼
+[Wheatstone Bridge + INA128P AFE (G·ΔV)]
+       │
+       ▼
+[ESP32 ADC (50 Hz) + 64x Oversampling + Median & IIR DSP]
+       │
+       ▼
+[Firebase Realtime Database (Live Stream + FIFO Trial Archive)]
+       │
+       ▼
+[Flutter Mobile App (CustomPaint F/V & V/T Loops + ECSC Diagnostics)]
+```
+
+---
+
+## 🚀 Key Engineering Contributions
+
+### 1. Embedded Firmware & Digital Signal Processing (`esp32-firmware/`)
+* **Multi-Stage Noise Suppression:** Configured the ESP32 ADC at **50 Hz (20 ms intervals)** with **64x hardware oversampling** to suppress Wi-Fi RF interference, followed by a **7-sample sliding window Median filter** to eliminate transient electrical spikes.
+* **Signal Smoothing & Drift Isolation:** Implemented a first-order **Infinite Impulse Response (IIR)** low-pass filter ($\alpha = 0.05$) combined with a `0.015 V` deadzone threshold around the `1.28 V` hardware zero-point to isolate ambient vibrations.
+* **Real-Time Flow & Volume Integration:** Computed instantaneous respiratory flow ($Q_k = m \cdot \Delta V_k$) and cumulative Forced Expiratory Volume ($FEV$) via discrete **Trapezoidal Rule** numerical integration.
+* **FIFO Cloud Archiving:** Engineered a custom First-In-First-Out (FIFO) string payload manager over Firebase RTDB that shifts historical patient trials (`Deneme_1`, `Deneme_2`, `Deneme_3`) upon hardware trigger without data loss.
+
+### 2. Cross-Platform Mobile Application (`spirometer-app/`)
+* **Zero-Dependency Custom Plotting Engine:** Built a custom `CustomPaint` rendering engine (`MatplotlibRessami`) in Dart with dynamic auto-zoom axis scaling to plot real-time **Flow-Volume (F/V)** loops and **Volume-Time (V/T)** curves.
+* **Clinical Metrics & ECSC Reference Standards:** Integrated European Community for Steel and Coal (**ECSC**) predictive equations based on patient demographics (Age, Height, Weight, Gender) to compute predicted vs. measured `FVC`, `FEV1`, `PEF`, and `FEV1/FVC%` ratios.
+* **Multi-Trial Overlay & Automated Status:** Implemented a visual comparison mode (`Kıyasla / Overlay`) superimposing up to three consecutive trials onto a single coordinate grid, paired with color-coded diagnostic status feedback.
+
+### 3. 3D Mechanical Enclosure & Fluid Interface (`3D-spirometer-structure/`)
+* **Modular Housing Design:** Modeled a reusable PLA+ enclosure in **Autodesk Fusion 360** featuring a 15 cm cylindrical mouthpiece for laminar airflow development, internal PCB/ESP32 mounting standoffs, and a `0.5 mm` tolerance sensor insertion slot to isolate permanent electronics from exhaled breath.
+
+---
+
+## 📂 Repository Structure
+
+```text
+├── 3D-spirometer-structure/   # Autodesk Fusion 360 CAD files & mechanical views
+├── block-diagram/             # System architecture & analog front-end (AFE) schematics
+├── esp32-firmware/            # C++ firmware for ADC sampling, DSP filtering & Firebase FIFO sync
+├── spirometer-app/            # Flutter & Dart cross-platform mobile application source code
+├── media/                     # UI screenshots, filtered vs. unfiltered plots & lab demo media
+└── README.md                  # Project documentation
+```
+
+---
+
+## 📸 Visual Overview & Signal Filtering Impact
+
+| Unfiltered Raw Signal | Multi-Stage Filtered Output (Oversampling + Median + IIR) |
+| :---: | :---: |
+| ![Unfiltered Loop](media/unfiltered.png) | ![Filtered Loop](media/filtered.png) |
+
+| Mobile Dashboard & F/V Loop | Multi-Trial Overlay Comparison |
+| :---: | :---: |
+| ![Mobile UI](media/app_ui.png) | ![Overlay Mode](media/app_overlay.png) |
+
+*(Note: Update the image filenames inside `media/` to match your exact file names.)*
+
+---
+
+## ⚙️ Quick Start
+
+### Mobile Application (Flutter)
+```bash
+cd spirometer-app
+flutter pub get
+flutter run
+```
+*Configure your Firebase RTDB endpoint inside `lib/main.dart` before running.*
+
+### ESP32 Firmware (Arduino IDE / PlatformIO)
+1. Install the `Firebase_ESP_Client` library.
+2. Open the source file inside `esp32-firmware/` and enter your Wi-Fi credentials and Firebase RTDB URL/token.
+3. Flash to the ESP32 board (baud rate: `115200`).
+
+---
+
+## 👥 Credits & Supervision
+* **Author:** Şükrü Efe Boyacı — Department of Electrical and Electronics Engineering, İstanbul Bilgi University
+* **Supervisor:** Assoc. Prof. Dr. Yiğit Dağhan Gökdel
