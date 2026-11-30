@@ -4,10 +4,10 @@
 #include <addons/RTDBHelper.h>
 
 // --- AĞ VE FIREBASE ---
-#define WIFI_SSID "VINNWiFi_7B27"      
-#define WIFI_PASSWORD "91785283"       
-#define DATABASE_URL "spirometerproject-e7784-default-rtdb.europe-west1.firebasedatabase.app" 
-#define DATABASE_SECRET "JSevyw2n6WTpJ8edL4JRRXrqOdmtx6DgfBhd12us" 
+#define WIFI_SSID "yourwifi"      
+#define WIFI_PASSWORD "password"       
+#define DATABASE_URL "firebaselink" 
+#define DATABASE_SECRET "password" 
 
 FirebaseData fbdo;
 FirebaseAuth auth;
