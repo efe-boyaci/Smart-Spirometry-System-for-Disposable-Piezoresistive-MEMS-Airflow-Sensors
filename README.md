@@ -7,7 +7,7 @@
 ![Cloud](https://img.shields.io/badge/Backend-Firebase%20RTDB-orange)
 ![CAD](https://img.shields.io/badge/CAD-Autodesk%20Fusion%20360-lightgrey)
 
-An end-to-end, low-cost, point-of-care spirometry prototype developed as a Senior Design Project (EEEN 492) at **İstanbul Bilgi University** (2025–2026). The system decouples the single-use, biodegradable paper-based piezoresistive sensing element from the permanent electronics and visualization hardware to eliminate cross-contamination risks in respiratory diagnostics.
+A low-cost, point-of-care spirometry prototype developed as a Senior Design Project at **İstanbul Bilgi University** (2025–2026). The system decouples the single-use, biodegradable paper-based piezoresistive sensing element from the permanent electronics and visualization hardware to eliminate cross-contamination risks in respiratory diagnostics.
 
 ---
 
@@ -45,7 +45,7 @@ The system follows a four-stage hardware-to-cloud pipeline:
 
 ### 1. Embedded Firmware & Digital Signal Processing (`esp32-firmware/`)
 * **Multi-Stage Noise Suppression:** Configured the ESP32 ADC at **50 Hz (20 ms intervals)** with **64x hardware oversampling** to suppress Wi-Fi RF interference, followed by a **7-sample sliding window Median filter** to eliminate transient electrical spikes.
-* **Signal Smoothing & Drift Isolation:** Implemented a first-order **Infinite Impulse Response (IIR)** low-pass filter ($\alpha = 0.05$) combined with a `0.015 V` deadzone threshold around the `1.28 V` hardware zero-point to isolate ambient vibrations.
+* **Signal Smoothing & Drift Isolation:** Implemented a first-order **Infinite Impulse Response (IIR)** low-pass filter ($\alpha = 0.05$) combined with a `0.015 V` deadzone threshold around a callibrated baseline zero-point to isolate ambient vibrations.
 * **Real-Time Flow & Volume Integration:** Computed instantaneous respiratory flow ($Q_k = m \cdot \Delta V_k$) and cumulative Forced Expiratory Volume ($FEV$) via discrete **Trapezoidal Rule** numerical integration.
 * **FIFO Cloud Archiving:** Engineered a custom First-In-First-Out (FIFO) string payload manager over Firebase RTDB that shifts historical patient trials (`Deneme_1`, `Deneme_2`, `Deneme_3`) upon hardware trigger without data loss.
 
