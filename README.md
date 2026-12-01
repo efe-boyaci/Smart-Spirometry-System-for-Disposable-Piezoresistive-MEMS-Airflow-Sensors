@@ -62,8 +62,6 @@ The system follows a four-stage hardware-to-cloud pipeline:
 ##  Repository Structure
 
 ```text
-├── 3D-spirometer-structure/   # Autodesk Fusion 360 CAD files & mechanical views
-├── block-diagram/             # System architecture & analog front-end (AFE) schematics
 ├── esp32-firmware/            # C++ firmware for ADC sampling, DSP filtering & Firebase FIFO sync
 ├── spirometer-app/            # Flutter & Dart cross-platform mobile application source code
 ├── media/                     # UI screenshots, filtered vs. unfiltered plots & lab demo media
