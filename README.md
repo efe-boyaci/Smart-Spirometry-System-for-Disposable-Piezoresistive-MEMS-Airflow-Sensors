@@ -11,7 +11,7 @@ A low-cost, point-of-care spirometry prototype developed as a Senior Design Proj
 
 ---
 
-## 📋 Project Scope & Validation Status
+##  Project Scope & Validation Status
 
 > **Current Engineering Milestone:** The end-to-end analog signal conditioning, embedded DSP pipeline (50 Hz sampling, Median & IIR filtering, trapezoidal volume integration), Firebase FIFO cloud telemetry, and real-time Flutter Flow-Volume loop visualization have been **implemented and verified under controlled mechanical actuation** in the laboratory.
 >
@@ -19,7 +19,7 @@ A low-cost, point-of-care spirometry prototype developed as a Senior Design Proj
 
 ---
 
-## 🏗️ System Architecture
+##  System Architecture
 
 The system follows a four-stage hardware-to-cloud pipeline:
 
@@ -41,7 +41,7 @@ The system follows a four-stage hardware-to-cloud pipeline:
 
 ---
 
-## 🚀 Key Engineering Contributions
+##  Key Engineering Contributions
 
 ### 1. Embedded Firmware & Digital Signal Processing (`esp32-firmware/`)
 * **Multi-Stage Noise Suppression:** Configured the ESP32 ADC at **50 Hz (20 ms intervals)** with **64x hardware oversampling** to suppress Wi-Fi RF interference, followed by a **7-sample sliding window Median filter** to eliminate transient electrical spikes.
@@ -59,7 +59,7 @@ The system follows a four-stage hardware-to-cloud pipeline:
 
 ---
 
-## 📂 Repository Structure
+##  Repository Structure
 
 ```text
 ├── 3D-spirometer-structure/   # Autodesk Fusion 360 CAD files & mechanical views
@@ -72,19 +72,18 @@ The system follows a four-stage hardware-to-cloud pipeline:
 
 ---
 
-## 📸 Visual Overview & Signal Filtering Impact
+##  Visual Overview & Signal Filtering Impact
 
 | Unfiltered Raw Signal | Multi-Stage Filtered Output (Oversampling + Median + IIR) |
 | :---: | :---: |
 | ![Unfiltered](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/73a620bb801198a70e93499252266d45222bf2ce/Media/unfiltered%20loop.jpg) | ![filtered](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/1ad8d134fa72af5dc06358f379b38a227c6db316/Media/filtered-loop.jpg)
 
-| Mobile Dashboard | Multi-Trial Overlay Comparison |
-| :---: | :---: |
-| ![Mobile App UI](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/f66c12e516ed48894f074c85b054b7802b7a9b93/Media/mobile-app-UI.png) | ![Overlay Mode](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/afc051076d0290123030beaa81d56ebb3be1683e/Media/overlay.jpg) |
-
+| Mobile Dashboard |
+| :---: |
+| ![Mobile App UI](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/f66c12e516ed48894f074c85b054b7802b7a9b93/Media/mobile-app-UI.png)
 ---
 
-## ⚙️ Quick Start
+##  Quick Start
 
 ### Mobile Application (Flutter)
 ```bash
@@ -101,6 +100,3 @@ flutter run
 
 ---
 
-## 👥 Credits & Supervision
-* **Author:** Şükrü Efe Boyacı — Department of Electrical and Electronics Engineering, İstanbul Bilgi University
-* **Supervisor:** Assoc. Prof. Dr. Yiğit Dağhan Gökdel
