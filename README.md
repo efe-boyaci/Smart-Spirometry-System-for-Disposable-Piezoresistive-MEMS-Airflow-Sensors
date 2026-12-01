@@ -77,12 +77,10 @@ The system follows a four-stage hardware-to-cloud pipeline:
 | Unfiltered Raw Signal | Multi-Stage Filtered Output (Oversampling + Median + IIR) |
 | :---: | :---: |
 | ![Unfiltered](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/73a620bb801198a70e93499252266d45222bf2ce/Media/unfiltered%20loop.jpg) | ![filtered](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/1ad8d134fa72af5dc06358f379b38a227c6db316/Media/filtered-loop.jpg)
-|
-| Mobile Dashboard & F/V Loop | Multi-Trial Overlay Comparison |
-| :---: | :---: |
-| ![Mobile UI](media/app_ui.png) | ![Overlay Mode](media/app_overlay.png) |
 
-*(Note: Update the image filenames inside `media/` to match your exact file names.)*
+| Mobile Dashboard | Multi-Trial Overlay Comparison |
+| :---: | :---: |
+| ![Mobile App UI](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/f66c12e516ed48894f074c85b054b7802b7a9b93/Media/mobile-app-UI.png) | ![Overlay Mode](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/afc051076d0290123030beaa81d56ebb3be1683e/Media/overlay.jpg) |
 
 ---
 
