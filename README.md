@@ -55,6 +55,10 @@ The system follows a four-stage hardware-to-cloud pipeline:
 ### 3. 3D Mechanical Enclosure & Fluid Interface (`3D-spirometer-structure/`)
 * **Modular Housing Design:** Modeled a reusable PLA+ enclosure in **Autodesk Fusion 360** featuring a 15 cm cylindrical mouthpiece for laminar airflow development, internal PCB/ESP32 mounting standoffs, and a `0.5 mm` tolerance sensor insertion slot to isolate permanent electronics from exhaled breath.
 
+| 3D Structure |
+| :---: |
+| ![3D Structure](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/9d2076b70e93eac1080f9f6522979fe3022b18cb/Media/3d-spirometer-structure.png)
+
 ---
 
 ##  Repository Structure
