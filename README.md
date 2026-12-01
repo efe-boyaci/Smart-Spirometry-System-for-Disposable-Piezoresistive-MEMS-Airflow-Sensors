@@ -76,7 +76,7 @@ The system follows a four-stage hardware-to-cloud pipeline:
 
 | Unfiltered Raw Signal | Multi-Stage Filtered Output (Oversampling + Median + IIR) |
 | :---: | :---: |
-| ![Unfiltered Loop](media/unfiltered.png) | ![Filtered Loop](media/filtered.png) |
+| ![Unfiltered Loop](media/unfiltered.png) | ![filtered-loop.jpg](media/filtered-loop.jpg) |
 
 | Mobile Dashboard & F/V Loop | Multi-Trial Overlay Comparison |
 | :---: | :---: |
