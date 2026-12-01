@@ -76,7 +76,7 @@ The system follows a four-stage hardware-to-cloud pipeline:
 
 | Unfiltered Raw Signal | Multi-Stage Filtered Output (Oversampling + Median + IIR) |
 | :---: | :---: |
-| ![Unfiltered Loop](media/unfiltered.png) | ![filtered](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/1ad8d134fa72af5dc06358f379b38a227c6db316/Media/filtered-loop.jpg)
+| ![Unfiltered](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/73a620bb801198a70e93499252266d45222bf2ce/Media/unfiltered%20loop.jpg) | ![filtered](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/1ad8d134fa72af5dc06358f379b38a227c6db316/Media/filtered-loop.jpg)
 |
 | Mobile Dashboard & F/V Loop | Multi-Trial Overlay Comparison |
 | :---: | :---: |
