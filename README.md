@@ -67,6 +67,7 @@ The system follows a four-stage hardware-to-cloud pipeline:
 ├── esp32-firmware/            # C++ firmware for ADC sampling, DSP filtering & Firebase FIFO sync
 ├── spirometer-app/            # Flutter & Dart cross-platform mobile application source code
 ├── media/                     # UI screenshots, filtered vs. unfiltered plots & lab demo media
+├── docs/                      # 3D stl file
 └── README.md                  # Project documentation
 ```
 
