@@ -89,9 +89,11 @@ Laboratory verification setup integrating the Wheatstone bridge + INA128P analog
 
 ##  Mobile Application
 
-| Mobile Dashboard | Graphs Comparison |
+| Mobile Dashboard | Graphs Comparison & Result Table |
 | :---: | :---: |
-| ![Mobile App UI](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/f66c12e516ed48894f074c85b054b7802b7a9b93/Media/mobile-app-UI.png) | ![Graphs Comparison](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/ea71e430c4d002e26bc3a108b2849829fd875264/Media/overlay.jpg)
+| ![Mobile App UI](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/f66c12e516ed48894f074c85b054b7802b7a9b93/Media/mobile-app-UI.png) | ![Graphs Comparison](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/ea71e430c4d002e26bc3a108b2849829fd875264/Media/overlay.jpg)<br><br>![Result Table](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/5e0382981b0ee5e430b5bdb0eaa84782e0b78a91/Media/app%20table.png) |
+> **Note:** The screenshots and displayed readings illustrate sensor data transmission, graph rendering, and UI functionality from prototype testing—not calibrated human blowing trials or clinical measurements.
+
 
 ##  Quick Start
 
