@@ -79,10 +79,19 @@ The system follows a four-stage hardware-to-cloud pipeline:
 | :---: | :---: |
 | ![Unfiltered](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/73a620bb801198a70e93499252266d45222bf2ce/Media/unfiltered%20loop.jpg) | ![filtered](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/1ad8d134fa72af5dc06358f379b38a227c6db316/Media/filtered-loop.jpg)
 
-| Mobile Dashboard |
-| :---: |
-| ![Mobile App UI](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/f66c12e516ed48894f074c85b054b7802b7a9b93/Media/mobile-app-UI.png)
+| Laboratory Read-Out Setup | 
+| :---: | 
+| ![Laboratory Read-Out Setup](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/ccbf2159b04ce3fe1b7171bd17aebf4b79cae01b/Media/electronic-read-out-setup.jpeg)
+Laboratory verification setup integrating the Wheatstone bridge + INA128P analog front-end PCB, ESP32 microcontroller, programmable DC power supply, digital multimeter, and piezoresistive sensor assembly for baseline voltage verification and mechanical stimulus testing.
+
+
 ---
+
+##  Mobile Application
+
+| Mobile Dashboard | Graphs Comparison |
+| :---: | :---: |
+| ![Mobile App UI](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/f66c12e516ed48894f074c85b054b7802b7a9b93/Media/mobile-app-UI.png) | ![Graphs Comparison](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/ea71e430c4d002e26bc3a108b2849829fd875264/Media/overlay.jpg)
 
 ##  Quick Start
 
