@@ -87,12 +87,23 @@ The system follows a four-stage hardware-to-cloud pipeline:
 ##  Quick Start
 
 ### Mobile Application (Flutter)
+Follow these steps to open and run the Flutter mobile application on your computer:
+
+### 1. Prerequisites
+Make sure you have the following installed:
+- Flutter SDK and Dart (added to your system `PATH`)
+- Visual Studio Code (with the Flutter and Dart extensions installed)
+- A target device: an Android Emulator (via Android Studio), a physical Android device (with USB Debugging enabled), or a supported desktop/web target
+
+### 2. Open the Mobile App Folder in VS Code
+1. Clone or download the repository to your computer.
+2. Open VS Code, go to File > Open Folder..., and select the mobile application folder (`spirometer-app` / the folder containing `pubspec.yaml` and `lib/`).
+   - *Tip:* Do not open the parent/root repository folder if you want Flutter project tools to recognize the app directly.
+
+### 3. Install Dependencies
+Open the integrated terminal in VS Code (`Ctrl + ~` or `View > Terminal`) and run:
 ```bash
-cd spirometer-app
 flutter pub get
-flutter run
-```
-*Configure your Firebase RTDB endpoint inside `lib/main.dart` before running.*
 
 ### ESP32 Firmware (Arduino IDE / PlatformIO)
 1. Install the `Firebase_ESP_Client` library.
