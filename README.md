@@ -1,4 +1,4 @@
-# Disposable Piezoresistive MEMS Airflow Sensor & Smart Spirometry System
+# Smart Spirometry System for Disposable Piezoresistive MEMS Airflow Sensors
 
 ![Platform](https://img.shields.io/badge/Platform-ESP32%20%7C%20Flutter-teal)
 ![Language](https://img.shields.io/badge/Languages-C%2B%2B%20%7C%20Dart-blue)
