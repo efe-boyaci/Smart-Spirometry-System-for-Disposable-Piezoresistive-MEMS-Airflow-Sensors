@@ -64,9 +64,9 @@ Raw analog signals from piezoresistive paper sensors contain high-frequency Wi-F
 1. **64x Hardware Oversampling:** Reads 64 consecutive ADC samples per interval and averages them to suppress high-frequency RF and quantization noise.
 2. **7-Sample Sliding Window Median Filter:** Sorts the most recent 7 readings and selects the median value to eliminate instantaneous electrical spikes without blurring signal edges.
 3. **First-Order IIR Low-Pass Filter ($\alpha = 0.05$):** Computes $\Delta V$ relative to a calibrated baseline zero-point and applies an exponential moving average weighting 5% of the new sample against 95% of historical trend, smoothing sawtooth vibrations to match respiratory dynamics.
-4. **Deadzone Isolation (`0.015 V`):** Clamps minor residual oscillations around zero to `0.0` during idle standby states to prevent volume integration drift.
+4. **Deadzone Isolation (0.015 V):** Clamps minor residual oscillations around zero to 0.0 during idle standby states to prevent volume integration drift.
 
-To convert conditioned voltage into spirometric metrics, the firmware scales the stabilized voltage deviation ($\Delta V_k$) by a flow calibration multiplier ($m$) to compute instantaneous flow rate ($Q_k = m \cdot \Delta V_k$ in $\text{L/s}$), then integrates flow over discrete time intervals ($\Delta t = t_k - t_{k-1}$) using the **Trapezoidal Rule**:
+To convert conditioned voltage into spirometric metrics, the firmware scales the stabilized voltage deviation ($\Delta V_k$) by a flow calibration multiplier ($m$) to compute instantaneous flow rate ($Q_k = m \cdot \Delta V_k$ in $\text{L/s}$), then integrates flow over discrete time intervals ($\Delta t = t_k - t_{k-1}$) using the Trapezoidal Rule:
 
 $$V_k = V_{k-1} + \left(\frac{Q_k + Q_{k-1}}{2}\right)\Delta t$$
 
@@ -74,22 +74,22 @@ $$V_k = V_{k-1} + \left(\frac{Q_k + Q_{k-1}}{2}\right)\Delta t$$
 | :---: | :---: |
 | ![Unfiltered](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/73a620bb801198a70e93499252266d45222bf2ce/Media/unfiltered%20loop.jpg) | ![filtered](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/1ad8d134fa72af5dc06358f379b38a227c6db316/Media/filtered-loop.jpg) |
 
-*Comparison of raw unfiltered sensor output versus multi-stage filtered Flow-Volume (`F/V`) loop generation under mechanical actuation, demonstrating suppression of high-frequency oscillation and closure of the diagnostic curve.*
+*Comparison of raw unfiltered sensor output versus multi-stage filtered Flow-Volume (F/V) loop generation under mechanical actuation, demonstrating suppression of high-frequency oscillation and closure of the diagnostic curve.*
 
 ---
 
 ### 3. Firebase Realtime Database & FIFO Cloud Archiving
-To maintain low-latency wireless telemetry without exhausting microcontroller RAM or bandwidth, the ESP32 stores up to 500 samples (`t`, `V`, `Q`) per maneuver in local arrays and serializes them into a single `|`-delimited string payload (`"t0,v0,f0|t1,v1,f1|..."`).
+To maintain low-latency wireless telemetry without exhausting microcontroller RAM or bandwidth, the ESP32 stores up to 500 samples (t, V, Q) per maneuver in local arrays and serializes them into a single `|`-delimited string payload (`"t0,v0,f0|t1,v1,f1|..."`).
 
-When a test maneuver finishes and the physical `BOOT_BUTTON` is triggered, the firmware executes a **First-In-First-Out (FIFO)** archiving routine on Firebase Realtime Database:
+When a test maneuver finishes and the physical BOOT_BUTTON is triggered, the firmware executes a First-In-First-Out (FIFO) archiving routine on Firebase Realtime Database:
 - Fetches existing historical strings from `/Spirometre/Arsiv/Deneme_2` and `/Spirometre/Arsiv/Deneme_3`.
 - Shifts older trials downward (`Deneme_2 -> Deneme_1` and `Deneme_3 -> Deneme_2`).
 - Uploads the newly recorded maneuver into `Deneme_3` and resets local volume/time counters for the next trial.
 
 ---
 
-### 4. 3D Mechanical Housing & Bill of Materials (`docs/`)
-The reusable enclosure was designed in **Autodesk Fusion 360** and fabricated via FDM 3D printing using non-toxic **PLA+** filament. It incorporates a **15 cm cylindrical mouthpiece** to promote developed laminar airflow before reaching the sensor, internal mounting standoffs for the AFE PCB and ESP32, a sliding top cover, and a precision sensor insertion slot (`0.5 mm` tolerance) that isolates permanent electronics from exhaled breath and saliva.
+### 4. 3D Prototype Housing & Core Components (`docs/`)
+Designed in Autodesk Fusion 360 and 3D-printed in non-toxic PLA+, this prototype housing was developed to evaluate the sensor's response under airflow and breath conditions rather than as a finalized medical-grade enclosure. It incorporates a 15 cm cylindrical mouthpiece to promote developed laminar airflow before reaching the sensor, internal mounting standoffs for the AFE PCB and ESP32, a top cover, and a precision sensor insertion slot that isolates permanent electronics from exhaled breath and saliva.
 
 | 3D Mechanical Structure (Autodesk Fusion 360) |
 | :---: |
@@ -97,7 +97,7 @@ The reusable enclosure was designed in **Autodesk Fusion 360** and fabricated vi
 
 | Subsystem | Components & Materials | Role in System |
 | :--- | :--- | :--- |
-| **Disposable Sensor** | Whatman 3MM chromatography paper + conductive graphite paste | Single-use piezoresistive sensing strip ($\Delta R$ under airflow) |
+| **Disposable Sensor** | Whatman 3MM chromatography paper + conductive graphite paste | Piezoresistive sensing strip ($\Delta R$ under airflow) |
 | **Analog Front-End** | Wheatstone bridge resistors, trimming potentiometers (`R_REF`, `R_G`), INA128P IC | Converts $\Delta R \rightarrow \Delta V$ and amplifies differential signal |
 | **Embedded MCU** | ESP32 development board (`GPIO 34` ADC, Wi-Fi module) | 50 Hz oversampling, DSP filtering, trapezoidal integration & Firebase sync |
 | **Mechanical Body** | 3D-printed PLA+ housing & cylindrical mouthpiece (`STL` in `docs/`) | Airflow guidance, sensor slot alignment & electrical isolation |
