@@ -113,9 +113,9 @@ Developed in **Flutter & Dart**, the cross-platform mobile client fetches live a
 - **Multi-Trial Selection & Overlay Comparison:** Enables switching across three consecutive maneuvers (`Deneme 1`, `Deneme 2`, `Deneme 3`) or activating `Kıyasla (Overlay)` to superimpose multiple curves on the same coordinate grid for repeatability inspection.
 - **Automated Status Analysis & Export:** Evaluates `FEV1/FVC%` thresholds in real time with color-coded traffic light indicators (`Normal`, `Mild/Moderate Obstruction`, `Severe Obstruction`) alongside quick-action PDF/sharing tools in the app bar.
 
-| Mobile Dashboard & F/V Loop | Multi-Trial Overlay Mode | Detailed Clinical Results Table |
-| :---: | :---: | :---: |
-| ![Mobile App UI](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/f66c12e516ed48894f074c85b054b7802b7a9b93/Media/mobile-app-UI.png) | ![Graphs Comparison](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/ea71e430c4d002e26bc3a108b2849829fd875264/Media/overlay.jpg) | ![Result Table](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/5e0382981b0ee5e430b5bdb0eaa84782e0b78a91/Media/app%20table.png) |
+| Mobile Dashboard & F/V Loop | Graphs Comparison Mode & Clinical Result Table | 
+| :---: | :---: |
+| ![Mobile App UI](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/f66c12e516ed48894f074c85b054b7802b7a9b93/Media/mobile-app-UI.png) | ![Graphs Comparison](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/ea71e430c4d002e26bc3a108b2849829fd875264/Media/overlay.jpg)<br><br>![Result Table](https://github.com/efe-boyaci/Disposable-Piezoresistive-Mems-Airflow-Sensor-and-Mobile-App/blob/5e0382981b0ee5e430b5bdb0eaa84782e0b78a91/Media/app%20table.png) |
 
 > **Note:** The screenshots and displayed readings illustrate end-to-end sensor data transmission, digital filtering, graph rendering, and UI functionality from prototype testing—not calibrated human blowing trials or clinical measurements.
 
